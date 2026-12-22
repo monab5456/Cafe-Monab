@@ -1,0 +1,42 @@
+# Environment files and credentials
+.env
+.env.*
+*.env
+*.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+credentials.json
+credentials.*.json
+secrets.json
+secrets.*.json
+secrets/
+credentials/
+.aws/
+.ssh/
+
+# Local agent/editor configuration and caches
+.claude/
+.codex/
+.agents/
+.vscode/
+.idea/
+.cache/
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Logs, temporary files and local backups
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+backups/
+tmp/

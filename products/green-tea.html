@@ -2,25 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; connect-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Green Tea: Cafe Monab</title>
-  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=audit-2" />
 </head>
 <body>
+
+
+
   <div class="announcement-bar">
     Cafe Monab Exclusive • Apply 10% Discount Coupon <strong>MONAB10</strong> on Green Tea
   </div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="../index.html">
-        <img class="brand-logo" src="../assets/images/cafe-monab-logo.png" alt="Cafe Monab" />
-      </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="../index.html">Home</a>
-        <a href="../index.html#menu">All Products</a>
-        <a class="active" href="green-tea.html">Green Tea</a>
-      </nav>
+      <div class="header-side header-left">
+        <button class="mobile-menu-toggle" type="button" data-mobile-menu-toggle aria-label="Open menu" aria-controls="mobile-navigation" aria-expanded="false"><span></span><span></span></button>
+        <form class="site-search is-collapsed" role="search" action="../index.html" method="get">
+          <input type="search" name="search" placeholder="Search products" aria-label="Search products" autocomplete="off" />
+          <button class="search-toggle" type="button" data-search-toggle aria-label="Open product search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+          <div class="search-suggestions" data-search-suggestions role="region" aria-label="Product recommendations" hidden></div>
+        </form>
+        <nav class="nav-links header-links" aria-label="Main menu">
+          <a href="../index.html">Home</a>
+          <a href="../index.html#craft">Our Craft</a>
+          <a href="../index.html#menu">Our Specialties</a>
+          <a href="../cafe.html">Cafe Monab</a>
+        </nav>
+      </div>
+      <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/images/cafe-monab-logo.png" alt="Cafe Monab" /></a>
+      <div class="header-side header-right">
+        <nav class="nav-links header-links" aria-label="Cafe and account links">
+          <a class="mobile-header-home" href="../index.html">Home</a>
+
+          <a class="desktop-header-link" href="../cafe.html#about">About Us</a>
+          <a class="header-find-us desktop-header-link" href="../find-us.html">Find Us</a>
+          <a class="header-account" href="https://www.linkedin.com/in/monab78bq/" aria-label="Log in or register"><span class="desktop-account-label">Log In/Register</span><span class="mobile-account-label">Login</span></a>
+          <button class="header-cart" type="button" data-cart-toggle aria-label="Open cart" title="Cart" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 9H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><b data-cart-count>0</b></button>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -101,28 +122,25 @@
       <div class="detail-panel">
         <div class="detail-subtitle">Shade Grown Delicate Leaf Brew</div>
         <h1 class="detail-title">Green Tea</h1>
-
-        <div class="price-box">
-          <div class="price-row">
-            <span class="detail-price-final currency-price" data-value="4.05">4.05</span>
-            <span class="detail-price-orig currency-price" data-value="4.50">4.50</span>
-            <span class="detail-save-badge">Save 10% (<span class="currency-price" data-value="0.45">0.45</span>)</span>
+        <div class="price-box" data-product-pricing data-base-price="4.50" data-base-currency="USD">
+          <div class="price-row price-summary">
+            <strong class="detail-price-final" data-current-price-display aria-label="Listed price $4.05">$4.05</strong>
+            <s class="detail-price-orig" data-base-price-display aria-label="Base price $4.50">$4.50</s>
           </div>
           <div class="coupon-box">
             <div class="coupon-info">
-              10% Discount Coupon: <span class="coupon-code-chip">MONAB10</span>
+              <code class="coupon-code-chip">MONAB10</code>
+              <span>Flat 10% off</span>
             </div>
-            <button type="button" class="btn-copy-coupon" data-copy-coupon="MONAB10">
-              Use 10% Coupon
-            </button>
+            <div class="coupon-actions">
+              <button class="btn-copy-coupon" type="button" data-apply-coupon>Apply</button>
+              <button class="btn-clear-coupon" type="button" data-clear-coupon hidden>Clear</button>
+            </div>
           </div>
+          <p class="coupon-status" data-coupon-status role="status" aria-live="polite"></p>
         </div>
 
-        <div class="buy-now-wrapper">
-          <a class="btn-buy-now btn-buy-now-lg" href="../index.html" title="Go to home page">
-            Buy Now
-          </a>
-        </div>
+        <div class="buy-now-wrapper product-actions"><button class="btn-buy-now-action" type="button" data-buy-now>Buy Now</button><button class="btn-cart-add" type="button" data-add-to-cart>Add to Cart</button></div>
 
         <div class="detail-block">
           <h2>Description</h2>
@@ -143,7 +161,7 @@
             <span class="spec-label">Intensity</span>
             <span class="spec-value">Crisp &amp; Botanical (2/5)</span>
           </div>
-          <div class="spec-item" style="grid-column: span 2;">
+          <div class="spec-item" style="grid-column: 1 / -1;">
             <span class="spec-label">Origin &amp; Craft</span>
             <span class="spec-value">First Harvest Steamed Spring Tea Leaves</span>
           </div>
@@ -166,10 +184,14 @@
         <a class="related-pill" href="black-coffee.html">Black Coffee</a>
         <a class="related-pill" href="black-tea.html">Black Tea</a>
         <a class="related-pill" href="iced-tea-and-coffee.html">Iced Tea and Coffee</a>
-        <a class="related-pill" href="icecreame-venila-and-milk.html">Vanilla Ice Cream with Milk</a>
+        <a class="related-pill" href="vanilla-ice-cream-with-milk.html">Vanilla Ice Cream with Milk</a>
         <a class="related-pill" href="latte.html">Latte</a>
-        <a class="related-pill" href="capacino.html">Cappuccino</a>
-        <a class="related-pill" href="amiricano.html">Americano</a>
+        <a class="related-pill" href="cappuccino.html">Cappuccino</a>
+        <a class="related-pill" href="americano.html">Americano</a>
+        <a class="related-pill" href="chocolate-ice-cream.html">Chocolate Ice Cream</a>
+        <a class="related-pill" href="mango-ice-cream.html">Mango Ice Cream</a>
+        <a class="related-pill" href="milk-tea.html">Milk Tea</a>
+        <a class="related-pill" href="boba-tea.html">Boba Tea</a>
       </div>
     </section>
   </main>
@@ -179,18 +201,22 @@
     <div class="footer-links">
       <a href="../index.html">Home</a>
       <a href="black-coffee.html">Black Coffee</a>
-        <a href="black-tea.html">Black Tea</a>
-        <a href="iced-tea-and-coffee.html">Iced Tea and Coffee</a>
-        <a href="icecreame-venila-and-milk.html">Vanilla Ice Cream with Milk</a>
-        <a href="latte.html">Latte</a>
-        <a href="capacino.html">Cappuccino</a>
-        <a href="amiricano.html">Americano</a>
-        <a href="green-tea.html">Green Tea</a>
+      <a href="black-tea.html">Black Tea</a>
+      <a href="iced-tea-and-coffee.html">Iced Tea and Coffee</a>
+      <a href="vanilla-ice-cream-with-milk.html">Vanilla Ice Cream with Milk</a>
+      <a href="latte.html">Latte</a>
+      <a href="cappuccino.html">Cappuccino</a>
+      <a href="americano.html">Americano</a>
+      <a href="green-tea.html">Green Tea</a>
+      <a href="chocolate-ice-cream.html">Chocolate Ice Cream</a>
+      <a href="mango-ice-cream.html">Mango Ice Cream</a>
+      <a href="milk-tea.html">Milk Tea</a>
+      <a href="boba-tea.html">Boba Tea</a>
     </div>
+    <address class="footer-address">Cafe Monab, Karmakar St., Raniganj, WB-71332, India</address>
     <div><a href="https://www.linkedin.com/in/monab78bq/">Abhisek Mondal</a></div>
     <div>© 2026 Cafe Monab. All rights reserved.</div>
   </footer>
-
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js?v=checkout-thanks-1"></script>
 </body>
 </html>

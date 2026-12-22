@@ -1,0 +1,4 @@
+.cafe-page .cafe-visit-section { padding-bottom: .75rem; }
+.cafe-locate { padding: .5rem 1rem 2rem; text-align: center; background: var(--espresso); }
+.cafe-locate-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 150px; padding: .8rem 1.6rem; }
+.cafe-locate-button:focus-visible { outline: 3px solid var(--crema); outline-offset: 4px; }

@@ -2,26 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; connect-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cafe Monab: Artisanal Coffee, Tea &amp; Creamery</title>
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=audit-2" />
+  <link rel="stylesheet" href="assets/css/preloader.css?v=5" />
 </head>
 <body>
-  <div class="announcement-bar">
-    Welcome to Cafe Monab • Enjoy 10% OFF Every Item with Coupon <strong>MONAB10</strong>
+  <script src="assets/js/preloader.js?v=5"></script>
+  <div class="announcement-bar announcement-marquee" aria-label="Welcome to Cafe Monab. Artisanal Coffee, Tea &amp; Creamery.">
+    <span class="announcement-marquee-track" aria-hidden="true">
+      <span class="announcement-message">Welcome to Cafe Monab • Artisanal Coffee, Tea &amp; Creamery</span>
+      <span class="announcement-message">Welcome to Cafe Monab • Artisanal Coffee, Tea &amp; Creamery</span>
+      <span class="announcement-message">Welcome to Cafe Monab • Artisanal Coffee, Tea &amp; Creamery</span>
+    </span>
   </div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">
-        <img class="brand-logo" src="assets/images/cafe-monab-logo.png" alt="Cafe Monab" />
-      </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a class="active" data-nav-section="home" href="index.html">Home</a>
-        <a data-nav-section="menu" href="#menu">Our Specialties</a>
-        <a data-nav-section="craft" href="#craft">Our Craft</a>
-        <a href="https://www.linkedin.com/in/monab78bq/">Log In</a>
-      </nav>
+      <div class="header-side header-left">
+        <button class="mobile-menu-toggle" type="button" data-mobile-menu-toggle aria-label="Open menu" aria-controls="mobile-navigation" aria-expanded="false"><span></span><span></span></button>
+        <form class="site-search is-collapsed" role="search" action="index.html" method="get">
+          <input type="search" name="search" placeholder="Search products" aria-label="Search products" autocomplete="off" />
+          <button class="search-toggle" type="button" data-search-toggle aria-label="Open product search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+          <div class="search-suggestions" data-search-suggestions role="region" aria-label="Product recommendations" hidden></div>
+        </form>
+        <nav class="nav-links header-links" aria-label="Main menu">
+          <a class="active" data-nav-section="home" href="index.html">Home</a>
+          <a data-nav-section="craft" href="index.html#craft">Our Craft</a>
+          <a data-nav-section="menu" href="index.html#menu">Our Specialties</a>
+          <a href="cafe.html">Cafe Monab</a>
+        </nav>
+      </div>
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/images/cafe-monab-logo.png" alt="Cafe Monab" /></a>
+      <div class="header-side header-right">
+        <nav class="nav-links header-links" aria-label="Cafe and account links">
+          <a class="mobile-header-home" href="index.html">Home</a>
+
+          <a class="desktop-header-link" href="cafe.html#about">About Us</a>
+          <a class="header-find-us desktop-header-link" href="find-us.html">Find Us</a>
+          <a class="header-account" href="https://www.linkedin.com/in/monab78bq/" aria-label="Log in or register"><span class="desktop-account-label">Log In/Register</span><span class="mobile-account-label">Login</span></a>
+          <button class="header-cart" type="button" data-cart-toggle aria-label="Open cart" title="Cart" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 9H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><b data-cart-count>0</b></button>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -29,198 +52,48 @@
     <section class="hero">
       <div class="hero-inner">
         <div>
-          <div class="hero-eyebrow">Small Batch Roastery &amp; Tea House</div>
-          <h1>Warm Cups, Hand Crafted Infusions &amp; Creamy Indulgence</h1>
-          <p>
+          <div class="hero-eyebrow" data-intro-item>Small Batch Roastery &amp; Tea House</div>
+          <h1 data-intro-item>Warm Cups, Hand Crafted Infusions &amp; Creamy Indulgence</h1>
+          <p data-intro-item>
             Explore signature Cafe Monab creations from bold single origin Black Coffee and copper steeped Black Tea
             to chilled Iced Tea and Coffee, Vanilla Ice Cream with Milk, and freshly pulled espresso classics.
           </p>
-          <div class="hero-actions">
+          <div class="hero-actions" data-intro-item>
             <a class="btn-primary" href="#menu">Our Products</a>
             <div class="hero-coupon-pill">10% Discount Coupon: <span>MONAB10</span></div>
           </div>
         </div>
-        <div class="hero-media">
-          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=1600&amp;q=90" alt="Freshly brewed coffee and roasted beans" />
+        <div class="hero-media" aria-label="Cafe Monab product photography">
+          <div class="hero-flip-card" data-hero-flip>
+            <img class="hero-face hero-front" src="assets/images/hero-carousel/caramel-boba-milk-tea.png" alt="Cafe Monab caramel boba milk tea" />
+            <img class="hero-face hero-back" src="assets/images/hero-carousel/amber-iced-espresso.png" alt="Cafe Monab amber iced espresso" />
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="product-marquee" aria-label="Moving product highlights">
-      <div class="product-marquee-track">
-        <div class="product-marquee-group"><a class="marquee-card" data-product-slug="black-coffee" href="products/black-coffee.html"><img src="assets/images/black-coffee/user-photo-1.jpg" alt="" loading="lazy" /><span>Black Coffee</span></a>
-          <a class="marquee-card" data-product-slug="black-tea" href="products/black-tea.html"><img src="assets/images/black-tea/user-photo-1.jpg" alt="" loading="lazy" /><span>Black Tea</span></a>
-          <a class="marquee-card" data-product-slug="iced-tea-and-coffee" href="products/iced-tea-and-coffee.html"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy" /><span>Iced Tea and Coffee</span></a>
-          <a class="marquee-card" data-product-slug="icecreame-venila-and-milk" href="products/icecreame-venila-and-milk.html"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy" /><span>Vanilla Ice Cream with Milk</span></a>
-          <a class="marquee-card" data-product-slug="latte" href="products/latte.html"><img src="https://images.unsplash.com/photo-1537286164997-b6a9bbac8b55?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy" /><span>Latte</span></a>
-          <a class="marquee-card" data-product-slug="capacino" href="products/capacino.html"><img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy" /><span>Cappuccino</span></a>
-          <a class="marquee-card" data-product-slug="amiricano" href="products/amiricano.html"><img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy" /><span>Americano</span></a>
-          <a class="marquee-card" data-product-slug="green-tea" href="products/green-tea.html"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy" /><span>Green Tea</span></a></div>
-        <div class="product-marquee-group" aria-hidden="true"><div class="marquee-card" data-product-slug="black-coffee"><img src="assets/images/black-coffee/user-photo-1.jpg" alt="" loading="lazy" /><span>Black Coffee</span></div>
-          <div class="marquee-card" data-product-slug="black-tea"><img src="assets/images/black-tea/user-photo-1.jpg" alt="" loading="lazy" /><span>Black Tea</span></div>
-          <div class="marquee-card" data-product-slug="iced-tea-and-coffee"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy" /><span>Iced Tea and Coffee</span></div>
-          <div class="marquee-card" data-product-slug="icecreame-venila-and-milk"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy" /><span>Vanilla Ice Cream with Milk</span></div>
-          <div class="marquee-card" data-product-slug="latte"><img src="https://images.unsplash.com/photo-1537286164997-b6a9bbac8b55?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy" /><span>Latte</span></div>
-          <div class="marquee-card" data-product-slug="capacino"><img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy" /><span>Cappuccino</span></div>
-          <div class="marquee-card" data-product-slug="amiricano"><img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy" /><span>Americano</span></div>
-          <div class="marquee-card" data-product-slug="green-tea"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1200&q=85" alt="" loading="lazy" /><span>Green Tea</span></div></div>
-      </div>
-    </section>
+
 
     <section id="menu" class="section">
       <div class="section-header">
-        <h2>Our Signature Products</h2>
+        <h2>Our Specialties</h2>
         <p>
-          Select any item below to open its dedicated product page with 5 distinct views, full tasting description,
-          house speciality notes, and a 10% discount coupon.
+          Explore our coffee, tea, and house made ice cream, with each specialty just a click away.
         </p>
       </div>
-      <div class="product-grid">
-        
-        <article class="product-card" role="link" tabindex="0" data-href="products/black-coffee.html" aria-label="View Black Coffee">
-          <div class="card-image-link">
-            <img src="assets/images/black-coffee/user-photo-1.jpg" alt="Black Coffee Pure Single Origin Pour Over" loading="lazy" />
-            <span class="card-badge">10% OFF • MONAB10</span>
-          </div>
-          <div class="card-body">
-            <div class="card-subtitle">Pure Single Origin Pour Over</div>
-            <h3 class="card-title">Black Coffee</h3>
-            <p class="card-desc">Clean, aromatic single origin black coffee brewed slow for bright cocoa and roasted nut clarity.</p>
-            <div class="card-pricing">
-              <div>
-                <span class="price-now currency-price" data-value="4.05">4.05</span>
-                <span class="price-old currency-price" data-value="4.50">4.50</span>
-              </div>
-              <span class="coupon-tag">Coupon: MONAB10</span>
-            </div>
-          </div>
-        </article>
-        <article class="product-card" role="link" tabindex="0" data-href="products/black-tea.html" aria-label="View Black Tea">
-          <div class="card-image-link">
-            <img src="assets/images/black-tea/user-photo-1.jpg" alt="Black Tea Whole Leaf Copper Infusion" loading="lazy" />
-            <span class="card-badge">10% OFF • MONAB10</span>
-          </div>
-          <div class="card-body">
-            <div class="card-subtitle">Whole Leaf Copper Infusion</div>
-            <h3 class="card-title">Black Tea</h3>
-            <p class="card-desc">Deep amber whole leaf black tea steeped to perfection with warm honeyed malt and dried fig undertones.</p>
-            <div class="card-pricing">
-              <div>
-                <span class="price-now currency-price" data-value="3.60">3.60</span>
-                <span class="price-old currency-price" data-value="4.00">4.00</span>
-              </div>
-              <span class="coupon-tag">Coupon: MONAB10</span>
-            </div>
-          </div>
-        </article>
-        <article class="product-card" role="link" tabindex="0" data-href="products/iced-tea-and-coffee.html" aria-label="View Iced Tea and Coffee">
-          <div class="card-image-link">
-            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1200&q=85" alt="Iced Tea and Coffee Chilled Dual Brew Signature" loading="lazy" />
-            <span class="card-badge">10% OFF • MONAB10</span>
-          </div>
-          <div class="card-body">
-            <div class="card-subtitle">Chilled Dual Brew Signature</div>
-            <h3 class="card-title">Iced Tea and Coffee</h3>
-            <p class="card-desc">A chilled cafe fusion layering slow steeped amber tea with velvety cold brewed coffee over crystal ice.</p>
-            <div class="card-pricing">
-              <div>
-                <span class="price-now currency-price" data-value="5.17">5.17</span>
-                <span class="price-old currency-price" data-value="5.75">5.75</span>
-              </div>
-              <span class="coupon-tag">Coupon: MONAB10</span>
-            </div>
-          </div>
-        </article>
-        <article class="product-card" role="link" tabindex="0" data-href="products/icecreame-venila-and-milk.html" aria-label="View Vanilla Ice Cream with Milk">
-          <div class="card-image-link">
-            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1200&q=85" alt="Vanilla Ice Cream with Milk Velvet Vanilla Bean &amp; Cream" loading="lazy" />
-            <span class="card-badge">10% OFF • MONAB10</span>
-          </div>
-          <div class="card-body">
-            <div class="card-subtitle">Velvet Vanilla Bean &amp; Cream</div>
-            <h3 class="card-title">Vanilla Ice Cream with Milk</h3>
-            <p class="card-desc">Slow churned vanilla bean ice cream folded with chilled farm fresh sweet milk and warm caramel dust.</p>
-            <div class="card-pricing">
-              <div>
-                <span class="price-now currency-price" data-value="5.62">5.62</span>
-                <span class="price-old currency-price" data-value="6.25">6.25</span>
-              </div>
-              <span class="coupon-tag">Coupon: MONAB10</span>
-            </div>
-          </div>
-        </article>
-        <article class="product-card" role="link" tabindex="0" data-href="products/latte.html" aria-label="View Latte">
-          <div class="card-image-link">
-            <img src="https://images.unsplash.com/photo-1537286164997-b6a9bbac8b55?auto=format&fit=crop&w=1200&q=85" alt="Latte Silky Microfoam &amp; Double Espresso" loading="lazy" />
-            <span class="card-badge">10% OFF • MONAB10</span>
-          </div>
-          <div class="card-body">
-            <div class="card-subtitle">Silky Microfoam &amp; Double Espresso</div>
-            <h3 class="card-title">Latte</h3>
-            <p class="card-desc">Double shot espresso cushioned in glossy, hand poured steamed milk topped with fine rosetta art.</p>
-            <div class="card-pricing">
-              <div>
-                <span class="price-now currency-price" data-value="4.95">4.95</span>
-                <span class="price-old currency-price" data-value="5.50">5.50</span>
-              </div>
-              <span class="coupon-tag">Coupon: MONAB10</span>
-            </div>
-          </div>
-        </article>
-        <article class="product-card" role="link" tabindex="0" data-href="products/capacino.html" aria-label="View Cappuccino">
-          <div class="card-image-link">
-            <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=1200&q=85" alt="Cappuccino Classic Domed Foam &amp; Cocoa Dust" loading="lazy" />
-            <span class="card-badge">10% OFF • MONAB10</span>
-          </div>
-          <div class="card-body">
-            <div class="card-subtitle">Classic Domed Foam &amp; Cocoa Dust</div>
-            <h3 class="card-title">Cappuccino</h3>
-            <p class="card-desc">Traditional three part Cappuccino balancing rich espresso, warm milk, and a cloud like foam dome.</p>
-            <div class="card-pricing">
-              <div>
-                <span class="price-now currency-price" data-value="4.73">4.73</span>
-                <span class="price-old currency-price" data-value="5.25">5.25</span>
-              </div>
-              <span class="coupon-tag">Coupon: MONAB10</span>
-            </div>
-          </div>
-        </article>
-        <article class="product-card" role="link" tabindex="0" data-href="products/amiricano.html" aria-label="View Americano">
-          <div class="card-image-link">
-            <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=1200&q=85" alt="Americano Crema Crowned Long Espresso" loading="lazy" />
-            <span class="card-badge">10% OFF • MONAB10</span>
-          </div>
-          <div class="card-body">
-            <div class="card-subtitle">Crema Crowned Long Espresso</div>
-            <h3 class="card-title">Americano</h3>
-            <p class="card-desc">Velvety double espresso floated gently onto hot spring water to preserve a rich golden crema.</p>
-            <div class="card-pricing">
-              <div>
-                <span class="price-now currency-price" data-value="3.83">3.83</span>
-                <span class="price-old currency-price" data-value="4.25">4.25</span>
-              </div>
-              <span class="coupon-tag">Coupon: MONAB10</span>
-            </div>
-          </div>
-        </article>
-        <article class="product-card" role="link" tabindex="0" data-href="products/green-tea.html" aria-label="View Green Tea">
-          <div class="card-image-link">
-            <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1200&q=85" alt="Green Tea Shade Grown Delicate Leaf Brew" loading="lazy" />
-            <span class="card-badge">10% OFF • MONAB10</span>
-          </div>
-          <div class="card-body">
-            <div class="card-subtitle">Shade Grown Delicate Leaf Brew</div>
-            <h3 class="card-title">Green Tea</h3>
-            <p class="card-desc">Gentle first harvest green tea steeped at 78°C for a luminous golden infusion with fresh meadow notes.</p>
-            <div class="card-pricing">
-              <div>
-                <span class="price-now currency-price" data-value="4.05">4.05</span>
-                <span class="price-old currency-price" data-value="4.50">4.50</span>
-              </div>
-              <span class="coupon-tag">Coupon: MONAB10</span>
-            </div>
-          </div>
-        </article>
+      <div class="specialty-groups">
+        <a class="specialty-group" href="products/black-coffee.html" data-product-slug="black-coffee" data-search="black coffee coffee" aria-label="View Black Coffee"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=85" alt="Black Coffee" loading="lazy" /><span class="specialty-card-copy"><span class="specialty-product-name">Black Coffee</span><span class="specialty-product-subtitle">PURE SINGLE ORIGIN POUR OVER</span></span><span class="specialty-arrow" aria-hidden="true">→</span></a>
+        <a class="specialty-group" href="products/latte.html" data-product-slug="latte" data-search="latte coffee" aria-label="View Latte"><img src="https://images.unsplash.com/photo-1537286164997-b6a9bbac8b55?auto=format&fit=crop&w=1200&q=85" alt="Latte" loading="lazy" /><span class="specialty-card-copy"><span class="specialty-product-name">Latte</span><span class="specialty-product-subtitle">SILKY MICROFOAM & DOUBLE ESPRESSO</span></span><span class="specialty-arrow" aria-hidden="true">→</span></a>
+        <a class="specialty-group" href="products/cappuccino.html" data-product-slug="cappuccino" data-search="cappuccino coffee" aria-label="View Cappuccino"><img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=1200&q=85" alt="Cappuccino" loading="lazy" /><span class="specialty-card-copy"><span class="specialty-product-name">Cappuccino</span><span class="specialty-product-subtitle">CLASSIC DOMED FOAM & COCOA DUST</span></span><span class="specialty-arrow" aria-hidden="true">→</span></a>
+        <a class="specialty-group" href="products/americano.html" data-product-slug="americano" data-search="americano coffee" aria-label="View Americano"><img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=1200&q=85" alt="Americano" loading="lazy" /><span class="specialty-card-copy"><span class="specialty-product-name">Americano</span><span class="specialty-product-subtitle">CREMA CROWNED LONG ESPRESSO</span></span><span class="specialty-arrow" aria-hidden="true">→</span></a>
+        <a class="specialty-group" href="products/iced-tea-and-coffee.html" data-product-slug="iced-tea-and-coffee" data-search="iced tea and coffee tea" aria-label="View Iced Tea and Coffee"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1200&q=85" alt="Iced Tea and Coffee" loading="lazy" /><span class="specialty-card-copy"><span class="specialty-product-name">Iced Tea and Coffee</span><span class="specialty-product-subtitle">CHILLED DUAL BREW SIGNATURE</span></span><span class="specialty-arrow" aria-hidden="true">→</span></a>
+        <a class="specialty-group" href="products/vanilla-ice-cream-with-milk.html" data-product-slug="vanilla-ice-cream-with-milk" data-search="vanilla ice cream with milk ice cream" aria-label="View Vanilla Ice Cream with Milk"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1200&q=85" alt="Vanilla Ice Cream with Milk" loading="lazy" /><span class="specialty-card-copy"><span class="specialty-product-name">Vanilla Ice Cream with Milk</span><span class="specialty-product-subtitle">VELVET VANILLA BEAN & CREAM</span></span><span class="specialty-arrow" aria-hidden="true">→</span></a>
+        <a class="specialty-group" href="products/chocolate-ice-cream.html" data-product-slug="chocolate-ice-cream" data-search="chocolate ice cream ice cream milk, cream, sugar, cocoa powder, dark chocolate and vanilla." aria-label="View Chocolate Ice Cream"><img src="assets/images/chocolate-ice-cream/signature-serve.png" alt="Two scoops of chocolate ice cream with chocolate shavings in an ivory ceramic bowl" loading="lazy" /><span class="specialty-card-copy"><span class="specialty-product-name">Chocolate Ice Cream</span><span class="specialty-product-subtitle">DEEP COCOA &amp; SILKY CREAM</span></span><span class="specialty-arrow" aria-hidden="true">→</span></a>
+        <a class="specialty-group" href="products/mango-ice-cream.html" data-product-slug="mango-ice-cream" data-search="mango ice cream ice cream mango puree, milk, cream, sugar and fresh mango pieces." aria-label="View Mango Ice Cream"><img src="assets/images/mango-ice-cream/signature-serve.png" alt="Two golden mango ice cream scoops with fresh mango pieces in an ivory ceramic bowl" loading="lazy" /><span class="specialty-card-copy"><span class="specialty-product-name">Mango Ice Cream</span><span class="specialty-product-subtitle">RIPE MANGO &amp; VELVET CREAM</span></span><span class="specialty-arrow" aria-hidden="true">→</span></a>
+        <a class="specialty-group" href="products/black-tea.html" data-product-slug="black-tea" data-search="black tea tea" aria-label="View Black Tea"><img src="https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?auto=format&fit=crop&w=1200&q=85" alt="Black Tea" loading="lazy" /><span class="specialty-card-copy"><span class="specialty-product-name">Black Tea</span><span class="specialty-product-subtitle">WHOLE LEAF COPPER INFUSION</span></span><span class="specialty-arrow" aria-hidden="true">→</span></a>
+        <a class="specialty-group" href="products/green-tea.html" data-product-slug="green-tea" data-search="green tea tea" aria-label="View Green Tea"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1200&q=85" alt="Green Tea" loading="lazy" /><span class="specialty-card-copy"><span class="specialty-product-name">Green Tea</span><span class="specialty-product-subtitle">SHADE GROWN DELICATE LEAF BREW</span></span><span class="specialty-arrow" aria-hidden="true">→</span></a>
+        <a class="specialty-group" href="products/milk-tea.html" data-product-slug="milk-tea" data-search="milk tea tea black tea, water, milk and sugar to taste." aria-label="View Milk Tea"><img src="assets/images/milk-tea/signature-serve.png" alt="A warm caramel coloured cup of milk tea in an ivory ceramic cup and saucer" loading="lazy" /><span class="specialty-card-copy"><span class="specialty-product-name">Milk Tea</span><span class="specialty-product-subtitle">BOLD BLACK TEA &amp; WARM MILK</span></span><span class="specialty-arrow" aria-hidden="true">→</span></a>
+        <a class="specialty-group" href="products/boba-tea.html" data-product-slug="boba-tea" data-search="boba tea tea black tea, water, milk, tapioca pearls, brown sugar syrup and ice. bubble tea" aria-label="View Boba Tea"><img src="assets/images/boba-tea/signature-serve.png" alt="Iced brown sugar milk tea in a clear glass with dark tapioca pearls and a wide straw" loading="lazy" /><span class="specialty-card-copy"><span class="specialty-product-name">Boba Tea</span><span class="specialty-product-subtitle">BROWN SUGAR PEARLS &amp; SILKY MILK TEA</span></span><span class="specialty-arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -232,16 +105,24 @@
         </div>
         <div class="craft-grid">
           <div class="craft-card">
-          <h3>Five Views Per Product</h3>
-            <p>Every product page showcases 5 dedicated angles: signature serve, top down craft, table pairing, raw ingredients, and reserve glassware.</p>
+            <h3>Coffee</h3>
+            <p>We roast in small batches and brew soon after, so the coffee tastes fresh. Black Coffee, Americano, Latte and Cappuccino all start from the same house roast.</p>
+          </div>
+          <div class="craft-card">
+            <h3>Tea</h3>
+            <p>We steep Black Tea and Green Tea for a smooth finish. Enjoy warm Milk Tea or chilled Boba Tea with brown sugar tapioca pearls, too.</p>
+          </div>
+          <div class="craft-card">
+            <h3>Ice Cream</h3>
+            <p>Our Vanilla Ice Cream with Milk, Chocolate Ice Cream and Mango Ice Cream pair a creamy milk base with vanilla, deep cocoa or ripe mango.</p>
+          </div>
+          <div class="craft-card">
+            <h3>Product Galleries</h3>
+            <p>Each product page includes a photo gallery, tasting description, house speciality notes and serving details.</p>
           </div>
           <div class="craft-card">
             <h3>10% Off Every Cup</h3>
-            <p>Use coupon code <strong>MONAB10</strong> across our menu offerings for an instant 10% price reduction preview.</p>
-          </div>
-          <div class="craft-card">
-            <h3>Zero Barriers, No Login</h3>
-            <p>Browse our entire collection freely with no sign up walls, no login prompts, and transparent ingredient notes.</p>
+            <p>Use coupon code <strong>MONAB10</strong> on a product page for an extra 10% off its listed price.</p>
           </div>
         </div>
       </div>
@@ -252,18 +133,23 @@
     <div><strong>Cafe Monab</strong> • Artisanal Coffee, Tea &amp; Creamery</div>
     <div class="footer-links">
       <a href="products/black-coffee.html">Black Coffee</a>
-        <a href="products/black-tea.html">Black Tea</a>
-        <a href="products/iced-tea-and-coffee.html">Iced Tea and Coffee</a>
-        <a href="products/icecreame-venila-and-milk.html">Vanilla Ice Cream with Milk</a>
-        <a href="products/latte.html">Latte</a>
-        <a href="products/capacino.html">Cappuccino</a>
-        <a href="products/amiricano.html">Americano</a>
-        <a href="products/green-tea.html">Green Tea</a>
+      <a href="products/black-tea.html">Black Tea</a>
+      <a href="products/iced-tea-and-coffee.html">Iced Tea and Coffee</a>
+      <a href="products/vanilla-ice-cream-with-milk.html">Vanilla Ice Cream with Milk</a>
+      <a href="products/latte.html">Latte</a>
+      <a href="products/cappuccino.html">Cappuccino</a>
+      <a href="products/americano.html">Americano</a>
+      <a href="products/green-tea.html">Green Tea</a>
+      <a href="products/chocolate-ice-cream.html">Chocolate Ice Cream</a>
+      <a href="products/mango-ice-cream.html">Mango Ice Cream</a>
+      <a href="products/milk-tea.html">Milk Tea</a>
+      <a href="products/boba-tea.html">Boba Tea</a>
     </div>
+    <address class="footer-address">Cafe Monab, Karmakar St., Raniganj, WB-71332, India</address>
     <div><a href="https://www.linkedin.com/in/monab78bq/">Abhisek Mondal</a></div>
     <div>© 2026 Cafe Monab. All rights reserved.</div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=checkout-thanks-1"></script>
 </body>
 </html>

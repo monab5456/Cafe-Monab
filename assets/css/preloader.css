@@ -1,0 +1,71 @@
+/* Brand controls for the intro; the two fill colours match the Monab M. */
+:root {
+  --brand-intro-background: #0d1b2b;
+  --brand-intro-gold: #f5ab32;
+  --brand-intro-silver: #eeeff0;
+  --brand-intro-text: #f7f6ef;
+  --brand-intro-outline: #73808d;
+  --brand-intro-ease: cubic-bezier(.45, 0, .55, 1);
+}
+
+html.monab-intro-active { overflow: hidden; scrollbar-gutter: auto; }
+
+.monab-preloader {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--brand-intro-background);
+  color: var(--brand-intro-text);
+  --monab-iris: 0px;
+}
+
+.monab-preloader-stage { display: grid; justify-items: center; gap: 2rem; }
+.monab-preloader-mark {
+  width: clamp(148px, 25vw, 220px);
+  aspect-ratio: 3 / 2;
+  transform-origin: 32% 65%;
+  will-change: transform;
+}
+.monab-preloader-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.monab-mark-outline { fill: none; stroke: var(--brand-intro-outline); stroke-width: 1.5; }
+.monab-mark-gold { fill: var(--brand-intro-gold); }
+.monab-mark-silver { fill: var(--brand-intro-silver); }
+.monab-preloader-caption {
+  display: grid;
+  justify-items: center;
+  gap: .6rem;
+  transition: opacity 160ms var(--brand-intro-ease);
+}
+.monab-preloader-wordmark { padding-left: .45em; font: 500 1.15rem/1.2 system-ui, sans-serif; letter-spacing: .45em; }
+.monab-preloader-message { font: 400 .72rem/1.5 system-ui, sans-serif; letter-spacing: .08em; opacity: .65; }
+.monab-preloader-progress { width: 100px; height: 1px; margin-top: .7rem; background: var(--brand-intro-outline); }
+.monab-preloader-progress span { display: block; width: 100%; height: 100%; background: var(--brand-intro-gold); transform: scaleX(0); transform-origin: left; }
+.monab-preloader[data-phase="zoom"] .monab-preloader-caption,
+.monab-preloader[data-phase="reveal"] .monab-preloader-caption { opacity: 0; }
+.monab-preloader[data-phase="reveal"] {
+  -webkit-mask-image: radial-gradient(circle at center, transparent var(--monab-iris), #000 calc(var(--monab-iris) + 2px));
+  mask-image: radial-gradient(circle at center, transparent var(--monab-iris), #000 calc(var(--monab-iris) + 2px));
+}
+.monab-intro-active [data-intro-item] { opacity: 0; transform: translateY(24px); }
+.monab-intro-reveal [data-intro-item] {
+  animation: monab-hero-enter 400ms var(--brand-intro-ease) var(--monab-stagger, 0ms) both;
+}
+
+@keyframes monab-hero-enter {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monab-preloader { display: none; }
+  html.monab-intro-active { overflow: auto; }
+  .monab-intro-reveal [data-intro-item] { animation: none; }
+  .monab-intro-active [data-intro-item], .monab-intro-reveal [data-intro-item] { opacity: 1; transform: none; }
+}
