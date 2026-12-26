@@ -466,12 +466,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const saveCart = () => {
     try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch (_) {}
   };
+  // Menu additions use the same trusted catalog and discount calculation as product pages.
+  const addMenuItem = (slug, image) => {
+    const product = products.find(product => product[1] === slug);
+    if (!product) return false;
+    const [name, , , markedPrice, baseCurrency] = product;
+    const key = new URL(`products/${slug}.html`, siteRoot).pathname;
+    const existing = cart.find(item => item.key === key && !item.couponApplied);
+    if (existing?.quantity >= maxQuantity) return false;
+    if (existing) existing.quantity++;
+    else cart.push({ key, name, markedPrice, baseCurrency, couponApplied: false, image: safeCartImage(image, slug), quantity: 1 });
+    cart = normalizeCart(cart);
+    saveCart();
+    return true;
+  };
+  document.querySelectorAll(".menu-card[data-product-slug]").forEach(card => {
+    const product = products.find(product => product[1] === card.dataset.productSlug);
+    if (product) card.querySelector("[data-menu-price]").textContent = formatMinorUnits(calculatePrices(product[3], product[4]).listed);
+  });
   const cartButton = document.querySelector("[data-cart-toggle]");
   if (cartButton) {
     const dialog = document.createElement("dialog");
     dialog.className = "cart-dialog";
     dialog.setAttribute("aria-labelledby", "cart-title");
-    dialog.innerHTML = '<div class="cart-drawer"><div class="cart-dialog-head"><div><p class="cart-eyebrow">CAFE MONAB</p><h2 id="cart-title">Your Cart <span data-cart-heading-count>(0)</span></h2></div><button class="cart-dialog-close" type="button" data-cart-close aria-label="Close cart">×</button></div><p class="cart-empty" data-cart-empty>Your cart is empty. Add something lovely from our menu.</p><div class="cart-items" data-cart-items></div><label class="cart-note-label" for="cart-order-note">Add order note</label><textarea id="cart-order-note" class="cart-order-note" data-cart-note maxlength="1000" rows="2" placeholder="Anything we should know?"></textarea><div class="cart-summary" data-cart-summary hidden><h3>Price summary</h3><div class="cart-summary-row"><span>Base price</span><span data-summary-original></span></div><div class="cart-summary-row discount"><span>Product discount (10%)</span><span data-summary-product-discount></span></div><div class="cart-summary-row"><span>Listed price</span><span data-summary-listed></span></div><div class="cart-summary-row discount"><span>MONAB10 savings</span><span data-summary-coupon-discount></span></div><div class="cart-summary-row"><span>Shipping</span><span data-summary-shipping>Free</span></div><div class="cart-summary-row cart-grand-total"><strong>Total</strong><strong data-summary-total></strong></div><button class="cart-checkout" type="button" data-cart-checkout>Checkout</button><p class="cart-checkout-note" data-checkout-note role="status" hidden>Thank you for choosing us.</p></div></div>';
+    dialog.innerHTML = '<div class="cart-drawer"><div class="cart-dialog-head"><div><p class="cart-eyebrow">CAFE MONAB</p><h2 id="cart-title">Your Cart <span data-cart-heading-count>(0)</span></h2></div><button class="cart-dialog-close" type="button" data-cart-close aria-label="Close cart">×</button></div><p class="cart-empty" data-cart-empty>Your cart is empty. Add something lovely from our menu.</p><div class="cart-items" data-cart-items></div><label class="cart-note-label" for="cart-order-note">Add order note</label><textarea id="cart-order-note" class="cart-order-note" data-cart-note maxlength="1000" rows="2" placeholder="Anything we should know?"></textarea><div class="cart-summary" data-cart-summary hidden><h3>Price summary</h3><div class="cart-summary-row"><span>Price</span><span data-summary-original></span></div><div class="cart-summary-row discount"><span>Product discount (10%)</span><span data-summary-product-discount></span></div><div class="cart-summary-row discount"><span>MONAB10 savings</span><span data-summary-coupon-discount></span></div><div class="cart-summary-row"><span>Shipping</span><span data-summary-shipping>Free</span></div><div class="cart-summary-row cart-grand-total"><strong>Total</strong><strong data-summary-total></strong></div><p class="cart-savings" data-cart-savings role="status" aria-atomic="true"></p><button class="cart-checkout" type="button" data-cart-checkout>Checkout</button><p class="cart-checkout-note" data-checkout-note role="status" hidden>Thank you for choosing us.</p></div></div>';
     document.body.append(dialog);
     prepareDialog(dialog);
     const itemList = dialog.querySelector("[data-cart-items]");
@@ -492,7 +510,6 @@ document.addEventListener("DOMContentLoaded", () => {
       summary.hidden = cart.length === 0;
       let markedTotal = 0;
       let productDiscount = 0;
-      let listedTotal = 0;
       let couponDiscount = 0;
       let total = 0;
       cart.forEach((item, index) => {
@@ -500,7 +517,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const prices = calculatePrices(item.markedPrice, item.baseCurrency, item.couponApplied);
         markedTotal += prices.base * quantity;
         productDiscount += prices.productDiscount * quantity;
-        listedTotal += prices.listed * quantity;
         couponDiscount += prices.couponDiscount * quantity;
         total += prices.total * quantity;
         const row = document.createElement("article");
@@ -558,9 +574,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       dialog.querySelector("[data-summary-original]").textContent = formatMinorUnits(markedTotal);
       dialog.querySelector("[data-summary-product-discount]").textContent = `−${formatMinorUnits(productDiscount)}`;
-      dialog.querySelector("[data-summary-listed]").textContent = formatMinorUnits(listedTotal);
       dialog.querySelector("[data-summary-coupon-discount]").textContent = `−${formatMinorUnits(couponDiscount)}`;
       dialog.querySelector("[data-summary-total]").textContent = formatMinorUnits(total);
+      dialog.querySelector("[data-cart-savings]").textContent = `You will save ${formatMinorUnits(productDiscount + couponDiscount)} on this order`;
       if (Number.isInteger(focusIndex)) {
         const row = itemList.children[Math.min(focusIndex, cart.length - 1)];
         (row?.querySelector(`[data-cart-action="${action}"]`) || dialog.querySelector("[data-cart-close]")).focus({ preventScroll: true });
@@ -618,6 +634,16 @@ document.addEventListener("DOMContentLoaded", () => {
       renderCart();
       if (openAfterAdd) openCart();
     };
+    document.querySelectorAll("[data-menu-add]").forEach(button => {
+      button.disabled = false;
+      button.addEventListener("click", () => {
+        const card = button.closest(".menu-card");
+        const image = card.querySelector(".menu-cutout");
+        const added = addMenuItem(button.dataset.menuAdd, image.src);
+        renderCart();
+        button.dispatchEvent(new CustomEvent("monab:menu-add", { bubbles: true, detail: { added, name: card.querySelector("h3").textContent } }));
+      });
+    });
     document.querySelectorAll("[data-add-to-cart]").forEach((button) => button.addEventListener("click", () => addCurrentProduct(true)));
     document.querySelectorAll("[data-buy-now]").forEach((button) => button.addEventListener("click", () => addCurrentProduct(true)));
     window.addEventListener("storage", event => {
@@ -638,30 +664,6 @@ document.addEventListener("DOMContentLoaded", () => {
         openCard();
       }
     });
-  });
-
-  // Cycle the homepage specialty tiles through still product photographs.
-  const homepagePhotoSets = {
-    "black-coffee": ["photo-1442512595331-e89e73853f31", "photo-1497515114629-f71d768fd07c", "photo-1509042239860-f550ce710b93"].map((id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=85`),
-    "latte": ["photo-1537286164997-b6a9bbac8b55", "photo-1525629505067-73d18610bc39", "photo-1525629545813-e4e7ba89e506"].map((id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=85`),
-    "cappuccino": ["photo-1570968915860-54d5c301fa9f", "photo-1509042239860-f550ce710b93", "photo-1495474472287-4d71bcdd2085"].map((id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=85`),
-    "americano": ["photo-1497515114629-f71d768fd07c", "photo-1442512595331-e89e73853f31", "photo-1509042239860-f550ce710b93"].map((id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=85`),
-    "iced-tea-and-coffee": ["photo-1517701604599-bb29b565090c", "photo-1537401198317-1231361cbd5f", "photo-1643945007749-bd99ea43c047"].map((id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=85`),
-    "vanilla-ice-cream-with-milk": ["photo-1563805042-7684c019e1cb", "photo-1560008581-09826d1de69e", "photo-1488900128323-21503983a07e"].map((id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=85`),
-    "black-tea": ["photo-1597318181409-cf64d0b5d8a2", "photo-1564890369478-c89ca6d9cde9"].map((id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=85`),
-    "green-tea": ["photo-1556679343-c7306c1976bc", "photo-1576092768241-dec231879fc3", "photo-1564890369478-c89ca6d9cde9"].map((id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=85`)
-  };
-  document.querySelectorAll(".specialty-group[data-product-slug]").forEach((tile) => {
-    const photos = homepagePhotoSets[tile.dataset.productSlug];
-    const image = tile.querySelector("img");
-    if (!image || !photos || photos.length < 2) return;
-    let index = photos.findIndex((src) => new URL(src, window.location.href).pathname === new URL(image.src, window.location.href).pathname);
-    if (index < 0) index = 0;
-    window.setInterval(() => {
-      if (document.hidden || motion.matches || tile.matches(":hover, :focus-within")) return;
-      index = (index + 1) % photos.length;
-      image.src = photos[index];
-    }, 4000);
   });
 
   // Interactive product gallery switcher on product pages

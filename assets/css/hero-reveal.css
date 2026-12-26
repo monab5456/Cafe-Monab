@@ -1,0 +1,5 @@
+.monab-intro-active [data-hero-reveal] { visibility: hidden; }
+.hero-reveal-word { display: inline-block; }
+@media (prefers-reduced-motion: reduce) {
+  .monab-intro-active [data-hero-reveal] { visibility: visible; }
+}

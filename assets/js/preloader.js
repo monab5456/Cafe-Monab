@@ -67,9 +67,7 @@
           </svg>
         </div>
         <div class="monab-preloader-caption">
-          <span class="monab-preloader-wordmark">MONAB</span>
           <span class="monab-preloader-message" role="status">Loading your cafe experience</span>
-          <div class="monab-preloader-progress" role="progressbar" aria-label="Page loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
         </div>
       </div>`;
     document.body.append(loader);
@@ -78,21 +76,17 @@
     root.classList.add("monab-intro-active");
     const level = loader.querySelector(".monab-liquid-level");
     const mark = loader.querySelector(".monab-preloader-mark");
-    const meter = loader.querySelector("[role=progressbar]");
-    const meterFill = meter.querySelector("span");
     const message = loader.querySelector("[role=status]");
     const listen = (element, event, callback) => element.addEventListener(event, callback, { signal: events.signal });
     const ease = value => { const t = Math.max(0, Math.min(1, value)); return t * t * (3 - 2 * t); };
     const drawFill = (value, now) => {
       const wave = 80 * (Math.cos((now - start) * Math.PI / 700) - 1);
       level.setAttribute("transform", `translate(${wave} ${210 - value * 2.3})`);
-      meterFill.style.transform = `scaleX(${value / 100})`;
     };
     const updateProgress = () => {
       if (finished || exitAt !== null) return;
       // Resource milestones, not simulated download percentages. Errors settle too.
       target = (parsed ? 20 : 0) + (parsed ? 50 * (imageCount ? imagesSettled / imageCount : 1) : 0) + (fontsReady ? 10 : 0) + (pageLoaded ? 20 : 0);
-      meter.setAttribute("aria-valuenow", String(Math.round(target)));
     };
     const beginExit = now => {
       if (finished || exitAt !== null) return;
@@ -100,8 +94,6 @@
       exitFrom = progress;
       loader.dataset.phase = "finishing";
       message.textContent = "Welcome to Cafe Monab";
-      // At the time limit, reveal the usable page even if a resource is still pending.
-      if (target < 100) meter.removeAttribute("aria-valuenow");
     };
     const revealHero = () => {
       if (revealed) return;

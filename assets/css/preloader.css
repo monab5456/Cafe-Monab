@@ -43,10 +43,7 @@ html.monab-intro-active { overflow: hidden; scrollbar-gutter: auto; }
   gap: .6rem;
   transition: opacity 160ms var(--brand-intro-ease);
 }
-.monab-preloader-wordmark { padding-left: .45em; font: 500 1.15rem/1.2 system-ui, sans-serif; letter-spacing: .45em; }
 .monab-preloader-message { font: 400 .72rem/1.5 system-ui, sans-serif; letter-spacing: .08em; opacity: .65; }
-.monab-preloader-progress { width: 100px; height: 1px; margin-top: .7rem; background: var(--brand-intro-outline); }
-.monab-preloader-progress span { display: block; width: 100%; height: 100%; background: var(--brand-intro-gold); transform: scaleX(0); transform-origin: left; }
 .monab-preloader[data-phase="zoom"] .monab-preloader-caption,
 .monab-preloader[data-phase="reveal"] .monab-preloader-caption { opacity: 0; }
 .monab-preloader[data-phase="reveal"] {

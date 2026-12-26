@@ -1,0 +1,61 @@
+/* Shared footer: page content above, oversized decorative branding below. */
+.site-footer.monab-footer {
+  --footer-bg: #101918;
+  --footer-text: #edf1ec;
+  --footer-muted: #a9b5ae;
+  margin: 0;
+  padding: clamp(3rem, 6vw, 6rem) 0 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  text-align: left;
+  font: 400 .86rem/1.6 system-ui, -apple-system, sans-serif;
+}
+.monab-footer .footer-inner { width: calc(100% - 3rem); max-width: 1280px; margin-inline: auto; }
+.monab-footer .footer-top { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 6vw, 6rem); }
+.monab-footer .footer-introduction { max-width: 420px; }
+.monab-footer .footer-brand-label { margin: 0 0 1.3rem; color: var(--footer-muted); font: 650 .66rem/1.5 system-ui, sans-serif; letter-spacing: .24em; }
+.monab-footer .footer-description { max-width: none; margin: 0; color: var(--footer-text); font-size: clamp(1.05rem, 1.45vw, 1.25rem); line-height: 1.65; letter-spacing: -.025em; }
+.monab-footer .footer-location { margin: 2rem 0 0; color: var(--footer-muted); font-style: normal; font-size: .82rem; }
+.monab-footer .footer-opening { margin: .75rem 0 0; color: var(--footer-muted); font-size: .8rem; }
+.monab-footer .footer-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.8vw, 1.75rem); }
+.monab-footer .footer-column h2 { margin: 0 0 .9rem; color: var(--footer-text); font: 650 .79rem/1.5 system-ui, -apple-system, sans-serif; letter-spacing: 0; }
+.monab-footer .footer-column ul { list-style: none; margin: 0; padding: 0; }
+.monab-footer .footer-column li { margin: 0; padding: 0; }
+.monab-footer .footer-column a { display: inline-block; padding: .27rem 0; color: #cbd3cd; font-size: .8rem; line-height: 1.55; }
+.monab-footer a { text-underline-offset: 4px; transition: color .2s ease; }
+.monab-footer a:hover { color: #f5ab32; text-decoration: underline; }
+.monab-footer a:focus-visible { outline: 2px solid #f5ab32; outline-offset: 5px; border-radius: 2px; }
+.monab-footer .footer-social-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 1rem; margin-top: 1.7rem; color: var(--footer-muted); font-size: .75rem; }
+.monab-footer .footer-social-link { flex: 0 0 44px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--footer-text); color: var(--footer-bg); }
+.monab-footer .footer-social-link:hover { color: var(--footer-bg); background: #f5ab32; }
+.monab-footer .footer-social-link svg { width: 21px; height: 21px; fill: currentColor; }
+.monab-footer .footer-brand-art { position: relative; display: grid; place-items: end center; height: clamp(140px, 20.5vw, 270px); margin-top: clamp(.5rem, 1vw, 1rem); overflow: hidden; isolation: isolate; }
+.monab-footer .footer-wordmark { display: block; color: #ffffff0d; font: 800 clamp(5rem, 21.5vw, 310px)/.78 system-ui, -apple-system, sans-serif; letter-spacing: -.075em; padding-right: .075em; white-space: nowrap; user-select: none; }
+.monab-footer .footer-m-mark { position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); width: clamp(130px, 20vw, 270px); height: auto; }
+.monab-footer .footer-bottom { position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; padding: 1.6rem 0; border-top: 1px solid #ffffff12; color: var(--footer-muted); }
+.monab-footer .footer-bottom small { font-size: .73rem; }
+.monab-footer .footer-contact-links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+.monab-footer .footer-contact-links a, .monab-footer .footer-credit { display: inline-block; padding: .3rem 0; color: var(--footer-muted); font-size: .73rem; }
+.monab-footer .footer-contact-links a:hover { color: #f5ab32; }
+@media (max-width: 900px) {
+  .monab-footer .footer-top { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .monab-footer .footer-introduction { max-width: 540px; }
+  .monab-footer .footer-location { margin-top: 1.25rem; }
+  .monab-footer .footer-social-row { justify-content: flex-start; }
+  .monab-footer .footer-brand-art { height: clamp(130px, 23vw, 210px); }
+  .monab-footer .footer-column a { padding-block: .5rem; }
+}
+@media (max-width: 540px) {
+  .monab-footer .footer-inner { width: calc(100% - 2rem); }
+  .monab-footer .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.2rem; }
+  .monab-footer .footer-column a { min-height: 44px; }
+  .monab-footer .footer-brand-art { height: 110px; }
+  .monab-footer .footer-bottom { align-items: flex-start; flex-direction: column; gap: .5rem; padding-block: 1.25rem; }
+  .monab-footer .footer-contact-links { gap: .25rem 1rem; }
+  .monab-footer .footer-contact-links a, .monab-footer .footer-credit { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .monab-footer a { transition: none; }
+}
