@@ -30,7 +30,11 @@
 .monab-footer .footer-social-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 1rem; margin-top: 1.7rem; color: var(--footer-muted); font-size: .75rem; }
 .monab-footer .footer-social-link { flex: 0 0 44px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--footer-text); color: var(--footer-bg); }
 .monab-footer .footer-social-link:hover { color: var(--footer-bg); background: #f5ab32; }
-.monab-footer .footer-social-link svg { width: 21px; height: 21px; fill: currentColor; }
+/* Brand glyphs: Bootstrap Icons 1.11.3; license in assets/icons. */
+.monab-footer .footer-social-link svg { width: 24px; height: 24px; fill: currentColor; }
+.monab-footer .footer-icon-linkedin { color: #0a66c2; }
+.monab-footer .footer-icon-facebook { color: #0866ff; }
+.monab-footer .footer-icon-instagram { color: #e4405f; }
 .monab-footer .footer-brand-art { position: relative; display: grid; place-items: end center; height: clamp(140px, 20.5vw, 270px); margin-top: clamp(.5rem, 1vw, 1rem); overflow: hidden; isolation: isolate; }
 .monab-footer .footer-wordmark { display: block; color: #ffffff0d; font: 800 clamp(5rem, 21.5vw, 310px)/.78 system-ui, -apple-system, sans-serif; letter-spacing: -.075em; padding-right: .075em; white-space: nowrap; user-select: none; }
 .monab-footer .footer-m-mark { position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); width: clamp(130px, 20vw, 270px); height: auto; }

@@ -250,12 +250,42 @@ document.addEventListener("DOMContentLoaded", () => {
   const currencyScale = 10 ** currencyFormatter.resolvedOptions().maximumFractionDigits;
   const formatMinorUnits = (amount) => currencyFormatter.format(amount / currencyScale);
   const formatCurrency = (amount, baseCurrency = "USD") => currencyFormatter.format(convertCurrency(amount, baseCurrency));
+  const cartKey = "cafeMonabCart";
+  const couponKey = "cafeMonabCoupon";
+  const couponRates = { MONAB10: 0.1, NEWYEAR20: 0.2 };
+  const normalizeCoupon = value => {
+    if (typeof value !== "string" || value.length > 40) return "";
+    const code = value.replace(/\s+/g, "").toUpperCase();
+    return Object.prototype.hasOwnProperty.call(couponRates, code) ? code : "";
+  };
+  const readCoupon = () => {
+    try {
+      const saved = localStorage.getItem(couponKey);
+      if (saved !== null) return normalizeCoupon(saved);
+      // Migrate older carts' per-item MONAB10 selection to one order coupon.
+      const raw = localStorage.getItem(cartKey) || "[]";
+      const legacy = raw.length <= 100000 ? JSON.parse(raw) : [];
+      return Array.isArray(legacy) && legacy.some(item => item && item.couponApplied === true) ? "MONAB10" : "";
+    } catch (_) { return ""; }
+  };
+  let activeCoupon = readCoupon();
+  try { localStorage.setItem(couponKey, activeCoupon); } catch (_) {}
+  let refreshCartCoupon = () => {};
+  const setCoupon = value => {
+    const code = normalizeCoupon(value);
+    if (value !== "" && !code) return false;
+    activeCoupon = code;
+    try { localStorage.setItem(couponKey, code); } catch (_) {}
+    renderProductPricing();
+    refreshCartCoupon();
+    return true;
+  };
   // Round each unit's discounts in the displayed currency so every visible row adds up.
-  const calculatePrices = (amount, baseCurrency, couponApplied = false) => {
+  const calculatePrices = (amount, baseCurrency, coupon = "") => {
     const base = Math.round(convertCurrency(amount, baseCurrency) * currencyScale);
     const productDiscount = Math.round(base * 0.1);
     const listed = base - productDiscount;
-    const couponDiscount = couponApplied ? Math.round(listed * 0.1) : 0;
+    const couponDiscount = Math.round(listed * (couponRates[normalizeCoupon(coupon)] || 0));
     return { base, productDiscount, listed, couponDiscount, total: listed - couponDiscount };
   };
   document.querySelectorAll(".currency-price").forEach((price) => {
@@ -267,19 +297,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const pricingBox = document.querySelector("[data-product-pricing]");
   const productBasePrice = Number(pricingBox?.dataset.basePrice);
   const productBaseCurrency = pricingBox?.dataset.baseCurrency;
-  let couponApplied = false;
   const renderProductPricing = () => {
     if (!pricingBox || !Number.isFinite(productBasePrice)) return;
-    const prices = calculatePrices(productBasePrice, productBaseCurrency, couponApplied);
+    const prices = calculatePrices(productBasePrice, productBaseCurrency, activeCoupon);
     const currentPrice = pricingBox.querySelector("[data-current-price-display]");
     const basePrice = pricingBox.querySelector("[data-base-price-display]");
     currentPrice.textContent = formatMinorUnits(prices.total);
-    currentPrice.setAttribute("aria-label", `${couponApplied ? "Price after coupon" : "Listed price"} ${currentPrice.textContent}`);
+    currentPrice.setAttribute("aria-label", `${activeCoupon ? "Price after coupon" : "Listed price"} ${currentPrice.textContent}`);
     basePrice.textContent = formatMinorUnits(prices.base);
     basePrice.setAttribute("aria-label", `Base price ${basePrice.textContent}`);
-    pricingBox.querySelector("[data-apply-coupon]").disabled = couponApplied;
-    pricingBox.querySelector("[data-apply-coupon]").textContent = couponApplied ? "Applied" : "Apply";
-    pricingBox.querySelector("[data-clear-coupon]").hidden = !couponApplied;
+    pricingBox.querySelectorAll("[data-apply-coupon]").forEach(button => {
+      const applied = button.dataset.applyCoupon === activeCoupon;
+      button.disabled = applied;
+      button.textContent = applied ? "Applied" : "Apply";
+      button.setAttribute("aria-pressed", String(applied));
+    });
   };
   renderProductPricing();
 
@@ -417,9 +449,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Browser-local cart shared by menu and product pages.
-  const cartKey = "cafeMonabCart";
   const siteRoot = new URL(window.location.pathname.includes("/products/") ? "../" : "./", window.location.href);
   const maxQuantity = 99;
+  // Cloudflare Pages redirects .html URLs to clean URLs; cart IDs stay canonical.
+  const productKey = slug => new URL(`products/${slug}.html`, siteRoot).pathname;
+  const productFromPath = path => typeof path === "string" ? products.find(([, slug]) =>
+    path === productKey(slug) || path === productKey(slug).replace(/\.html$/, "")) : undefined;
   const productImage = slug => new URL(`assets/images/${slug}/${["boba-tea", "milk-tea", "chocolate-ice-cream", "mango-ice-cream"].includes(slug) ? "signature-serve.png" : "photo-1.png"}`, siteRoot).href;
   const safeCartImage = (value, slug) => {
     if (typeof value === "string" && value.length < 2048) {
@@ -439,20 +474,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const normalized = [];
     saved.slice(0, 100).forEach(item => {
       if (!item || typeof item !== "object" || Array.isArray(item)) return;
-      const product = products.find(([name, slug]) =>
-        (typeof item.key === "string" && item.key === new URL(`products/${slug}.html`, siteRoot).pathname) ||
-        (!item.key && typeof item.name === "string" && item.name === name));
+      const product = productFromPath(item.key) || (!item.key && typeof item.name === "string" ?
+        products.find(([name]) => item.name === name) : undefined);
       if (!product) return;
       const [name, slug, , markedPrice, baseCurrency] = product;
       const rawQuantity = item.quantity == null ? 1 : (typeof item.quantity === "number" || typeof item.quantity === "string") ? Number(item.quantity) : NaN;
       if (!Number.isFinite(rawQuantity) || rawQuantity < 1) return;
       const quantity = Math.min(maxQuantity, Math.floor(rawQuantity));
-      const couponApplied = typeof item.couponApplied === "boolean" ? item.couponApplied :
-        (typeof item.price === "number" && typeof item.basePrice === "number" && item.price < item.basePrice);
-      const key = new URL(`products/${slug}.html`, siteRoot).pathname;
-      const existing = normalized.find(row => row.key === key && row.couponApplied === couponApplied);
+      const key = productKey(slug);
+      const existing = normalized.find(row => row.key === key);
       if (existing) existing.quantity = Math.min(maxQuantity, existing.quantity + quantity);
-      else normalized.push({ key, name, markedPrice, baseCurrency, couponApplied, quantity, image: safeCartImage(item.image, slug) });
+      else normalized.push({ key, name, markedPrice, baseCurrency, quantity, image: safeCartImage(item.image, slug) });
     });
     return normalized;
   };
@@ -471,11 +503,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const product = products.find(product => product[1] === slug);
     if (!product) return false;
     const [name, , , markedPrice, baseCurrency] = product;
-    const key = new URL(`products/${slug}.html`, siteRoot).pathname;
-    const existing = cart.find(item => item.key === key && !item.couponApplied);
+    const key = productKey(slug);
+    const existing = cart.find(item => item.key === key);
     if (existing?.quantity >= maxQuantity) return false;
     if (existing) existing.quantity++;
-    else cart.push({ key, name, markedPrice, baseCurrency, couponApplied: false, image: safeCartImage(image, slug), quantity: 1 });
+    else cart.push({ key, name, markedPrice, baseCurrency, image: safeCartImage(image, slug), quantity: 1 });
     cart = normalizeCart(cart);
     saveCart();
     return true;
@@ -489,7 +521,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const dialog = document.createElement("dialog");
     dialog.className = "cart-dialog";
     dialog.setAttribute("aria-labelledby", "cart-title");
-    dialog.innerHTML = '<div class="cart-drawer"><div class="cart-dialog-head"><div><p class="cart-eyebrow">CAFE MONAB</p><h2 id="cart-title">Your Cart <span data-cart-heading-count>(0)</span></h2></div><button class="cart-dialog-close" type="button" data-cart-close aria-label="Close cart">×</button></div><p class="cart-empty" data-cart-empty>Your cart is empty. Add something lovely from our menu.</p><div class="cart-items" data-cart-items></div><label class="cart-note-label" for="cart-order-note">Add order note</label><textarea id="cart-order-note" class="cart-order-note" data-cart-note maxlength="1000" rows="2" placeholder="Anything we should know?"></textarea><div class="cart-summary" data-cart-summary hidden><h3>Price summary</h3><div class="cart-summary-row"><span>Price</span><span data-summary-original></span></div><div class="cart-summary-row discount"><span>Product discount (10%)</span><span data-summary-product-discount></span></div><div class="cart-summary-row discount"><span>MONAB10 savings</span><span data-summary-coupon-discount></span></div><div class="cart-summary-row"><span>Shipping</span><span data-summary-shipping>Free</span></div><div class="cart-summary-row cart-grand-total"><strong>Total</strong><strong data-summary-total></strong></div><p class="cart-savings" data-cart-savings role="status" aria-atomic="true"></p><button class="cart-checkout" type="button" data-cart-checkout>Checkout</button><p class="cart-checkout-note" data-checkout-note role="status" hidden>Thank you for choosing us.</p></div></div>';
+    dialog.innerHTML = '<div class="cart-drawer"><div class="cart-dialog-head"><div><p class="cart-eyebrow">CAFE MONAB</p><h2 id="cart-title">Your Cart <span data-cart-heading-count>(0)</span></h2></div><button class="cart-dialog-close" type="button" data-cart-close aria-label="Close cart">×</button></div><p class="cart-empty" data-cart-empty>Your cart is empty. Add something lovely from our menu.</p><div class="cart-items" data-cart-items></div><label class="cart-note-label" for="cart-order-note">Add order note</label><textarea id="cart-order-note" class="cart-order-note" data-cart-note maxlength="1000" rows="2" placeholder="Anything we should know?"></textarea><div class="cart-summary" data-cart-summary hidden><h3>Price summary</h3><div class="cart-summary-row"><span>Price</span><span data-summary-original></span></div><div class="cart-summary-row discount"><span>Product discount (10%)</span><span data-summary-product-discount></span></div><div class="cart-summary-row discount"><span data-summary-coupon-label>Coupon savings</span><span data-summary-coupon-discount></span></div><div class="cart-summary-row"><span>Shipping</span><span data-summary-shipping>Free</span></div><div class="cart-summary-row cart-grand-total"><strong>Total</strong><strong data-summary-total></strong></div><p class="cart-savings" data-cart-savings role="status" aria-atomic="true"></p><button class="cart-checkout" type="button" data-cart-checkout>Checkout</button><p class="cart-checkout-note" data-checkout-note role="status" hidden>Thank you for choosing us.</p></div></div>';
     document.body.append(dialog);
     prepareDialog(dialog);
     const itemList = dialog.querySelector("[data-cart-items]");
@@ -508,13 +540,15 @@ document.addEventListener("DOMContentLoaded", () => {
       dialog.querySelector("[data-cart-heading-count]").textContent = `(${count})`;
       emptyNote.hidden = cart.length > 0;
       summary.hidden = cart.length === 0;
+      dialog.querySelector("[data-summary-coupon-label]").textContent = activeCoupon ? `${activeCoupon} savings` : "Coupon savings";
+      dialog.querySelector("[data-checkout-note]").hidden = true;
       let markedTotal = 0;
       let productDiscount = 0;
       let couponDiscount = 0;
       let total = 0;
       cart.forEach((item, index) => {
         const quantity = Math.max(1, Number(item.quantity) || 1);
-        const prices = calculatePrices(item.markedPrice, item.baseCurrency, item.couponApplied);
+        const prices = calculatePrices(item.markedPrice, item.baseCurrency, activeCoupon);
         markedTotal += prices.base * quantity;
         productDiscount += prices.productDiscount * quantity;
         couponDiscount += prices.couponDiscount * quantity;
@@ -556,10 +590,10 @@ document.addEventListener("DOMContentLoaded", () => {
         plus.addEventListener("click", () => { cart[index].quantity = Math.min(maxQuantity, quantity + 1); saveCart(); renderCart(index, quantity + 1 >= maxQuantity ? "minus" : "plus"); });
         controls.append(minus, quantityText, plus);
         content.append(title, price, controls);
-        if (item.couponApplied) {
+        if (activeCoupon) {
           const couponLabel = document.createElement("small");
           couponLabel.className = "cart-item-coupon";
-          couponLabel.textContent = "MONAB10 applied";
+          couponLabel.textContent = `${activeCoupon} applied`;
           content.append(couponLabel);
         }
         const remove = document.createElement("button");
@@ -582,6 +616,7 @@ document.addEventListener("DOMContentLoaded", () => {
         (row?.querySelector(`[data-cart-action="${action}"]`) || dialog.querySelector("[data-cart-close]")).focus({ preventScroll: true });
       }
     };
+    refreshCartCoupon = () => renderCart();
     let closeCartTimer;
     const openCart = () => {
       renderCart();
@@ -619,15 +654,17 @@ document.addEventListener("DOMContentLoaded", () => {
       const name = document.querySelector(".detail-title")?.textContent.trim() || "Cafe Monab item";
       if (!pricingBox || !Number.isFinite(productBasePrice)) return;
       const image = document.querySelector("#main-product-photo")?.src || "";
-      const key = window.location.pathname;
-      const existing = cart.find((item) => (item.key === key || (!item.key && item.name === name)) && item.couponApplied === couponApplied);
+      const product = productFromPath(window.location.pathname);
+      if (!product) return;
+      const key = productKey(product[1]);
+      const existing = cart.find(item => item.key === key);
       if (existing) {
         existing.quantity = Math.min(maxQuantity, existing.quantity + 1);
         existing.baseCurrency = productBaseCurrency;
         existing.markedPrice = productBasePrice;
         existing.image = image;
       } else {
-        cart.push({ key, name, markedPrice: productBasePrice, baseCurrency: productBaseCurrency, couponApplied, image, quantity: 1 });
+        cart.push({ key, name, markedPrice: productBasePrice, baseCurrency: productBaseCurrency, image, quantity: 1 });
       }
       cart = normalizeCart(cart);
       saveCart();
@@ -647,9 +684,14 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-add-to-cart]").forEach((button) => button.addEventListener("click", () => addCurrentProduct(true)));
     document.querySelectorAll("[data-buy-now]").forEach((button) => button.addEventListener("click", () => addCurrentProduct(true)));
     window.addEventListener("storage", event => {
-      if (event.key === cartKey || event.key === null) { cart = readCart(); renderCart(); }
+      if (event.key === cartKey || event.key === couponKey || event.key === null) {
+        cart = readCart();
+        activeCoupon = readCoupon();
+        renderProductPricing();
+        renderCart();
+      }
       if ((event.key === "cafeMonabOrderNote" || event.key === null) && document.activeElement !== noteField) {
-        noteField.value = (event.newValue || "").slice(0, 1000);
+        try { noteField.value = (localStorage.getItem("cafeMonabOrderNote") || "").slice(0, 1000); } catch (_) {}
       }
     });
     renderCart();
@@ -726,25 +768,18 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("img").forEach(image => {
     const fallback = () => {
       const slug = image.closest("[data-product-slug]")?.dataset.productSlug ||
-        products.find(product => window.location.pathname.endsWith(`/products/${product[1]}.html`))?.[1];
+        productFromPath(window.location.pathname)?.[1];
       image.src = slug ? productImage(slug) : new URL("assets/images/cafe-monab-logo.png", siteRoot).href;
     };
     image.addEventListener("error", fallback, { once: true });
     if (image.complete && image.naturalWidth === 0 && image.getAttribute("src")) fallback();
   });
 
-  // The coupon is applied once to the listed price; removing it restores that price.
-  pricingBox?.querySelector("[data-apply-coupon]")?.addEventListener("click", () => {
-    couponApplied = true;
-    renderProductPricing();
-    pricingBox.querySelector("[data-coupon-status]").textContent = `MONAB10 applied. Price after coupon: ${pricingBox.querySelector("[data-current-price-display]").textContent}.`;
-    pricingBox.querySelector("[data-clear-coupon]").focus({ preventScroll: true });
-  });
-  pricingBox?.querySelector("[data-clear-coupon]")?.addEventListener("click", () => {
-    couponApplied = false;
-    renderProductPricing();
-    pricingBox.querySelector("[data-coupon-status]").textContent = `Coupon cleared. Listed price: ${pricingBox.querySelector("[data-current-price-display]").textContent}.`;
-    pricingBox.querySelector("[data-apply-coupon]").focus({ preventScroll: true });
-  });
+  // One order coupon: choosing a different offer replaces the current selection.
+  pricingBox?.querySelectorAll("[data-apply-coupon]").forEach(button => button.addEventListener("click", () => {
+    setCoupon(button.dataset.applyCoupon);
+    pricingBox.querySelector("[data-coupon-status]").textContent = `${activeCoupon} applied to your order. Price after coupon: ${pricingBox.querySelector("[data-current-price-display]").textContent}.`;
+  }));
+
 
 });

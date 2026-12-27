@@ -1934,3 +1934,12 @@ html.cart-open { overflow: hidden; }
   .cart-item-image { width: 64px; height: 80px; }
   .price-box { padding: .85rem; }
 }
+
+/* A single, replaceable coupon applies to the whole order. */
+.price-box .coupon-box + .coupon-box { margin-top: .65rem; }
+.coupon-actions button { min-height: 44px; }
+
+.not-found { max-width: 700px; margin: 12vh auto; padding: 2rem; }
+.not-found h1 { font: 500 clamp(2rem, 7vw, 3.5rem)/1.1 Georgia, serif; }
+.not-found p { margin: 1.25rem 0; }
+.not-found .btn-primary { display: inline-flex; margin-top: 1rem; }
